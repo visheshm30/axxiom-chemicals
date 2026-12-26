@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<link rel="icon" type="image/png" href="favicon.png">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Axxiom Chemicals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/products-data.js"></script>
+    <script src="js/main.js"></script>
+</head>
+<body data-page="products" class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-teal-500 selection:text-white flex flex-col min-h-screen">
+
+    <div id="site-header"></div>
+
+    <main class="flex-grow page-view">
+        <section class="bg-navy-900 text-white py-14 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="inline-flex items-center gap-2 text-teal-400 font-bold text-xs uppercase tracking-wider mb-3">
+                    <span class="w-6 h-0.5 bg-teal-400"></span>
+                    Axxiom Chemicals Product Catalog
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Epoxy Curing Agents & Hardeners</h1>
+                <p class="text-slate-300 mt-3 max-w-2xl text-base">
+                    Filter across our Phenalkamines Hardeners, Polyamide Hardeners, and Phenalkamines Adducts, compare technical parameters, and request TDS/SDS or lab evaluation samples.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-14 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Interactive Filter Tabs & View Toggle -->
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-wrap gap-2 w-full md:w-auto" id="category-tabs">
+                        <button onclick="filterProducts('all')" data-cat="all" class="tab-btn active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-navy-900 text-white">
+                            All Products (8)
+                        </button>
+                        <button onclick="filterProducts('phenalkamines')" data-cat="phenalkamines" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100">
+                            Phenalkamines Hardeners
+                        </button>
+                        <button onclick="filterProducts('polyamide')" data-cat="polyamide" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100">
+                            Polyamide Hardeners
+                        </button>
+                        <button onclick="filterProducts('adducts')" data-cat="adducts" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100">
+                            Phenalkamines Adducts
+                        </button>
+                    </div>
+
+                    <!-- View Mode Toggle (Specification Table active by default) -->
+                    <div class="flex items-center gap-2 w-full md:w-auto justify-end">
+                        <span class="text-xs font-medium text-slate-500 mr-1">View:</span>
+                        <button id="view-cards-btn" onclick="setViewMode('cards')" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-1.5">
+                            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Card View
+                        </button>
+                        <button id="view-table-btn" onclick="setViewMode('table')" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200 flex items-center gap-1.5">
+                            <i data-lucide="table" class="w-3.5 h-3.5"></i> Specification Table
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category Summary Banner -->
+                <div id="category-banner" class="mb-8 p-5 rounded-2xl bg-navy-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <span id="banner-tag" class="text-xs font-mono uppercase text-teal-400">Complete Range</span>
+                        <h3 id="banner-title" class="text-lg font-bold mt-0.5">All Axxiom Chemicals Epoxy Hardeners</h3>
+                        <p id="banner-desc" class="text-sm text-slate-300 mt-1">Compatible with standard liquid Bisphenol-A (EEW ~190) and Bisphenol-F epoxy resins.</p>
+                    </div>
+                    <button onclick="openInquiryModal('Custom Grade Formulation', 'Custom Specification Consultation')" class="shrink-0 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors">
+                        Need Custom AHEW / Viscosity?
+                    </button>
+                </div>
+
+                <!-- Product Cards Grid (Hidden by default) -->
+                <div id="products-grid" class="hidden grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+                <!-- Specification Table View (Shown by default) -->
+                <div id="products-table-wrapper" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                                    <th class="py-4 px-4 font-semibold">Grade Name</th>
+                                    <th class="py-4 px-4 font-semibold">Chemistry</th>
+                                    <th class="py-4 px-4 font-semibold">Amine Value (mg KOH/g)</th>
+                                    <th class="py-4 px-4 font-semibold">Viscosity @ 25°C (cPs)</th>
+                                    <th class="py-4 px-4 font-semibold">AHEW</th>
+                                    <th class="py-4 px-4 font-semibold">Mix Ratio (EEW 190)</th>
+                                    <th class="py-4 px-4 font-semibold">Gardner Color</th>
+                                    <th class="py-4 px-4 font-semibold text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>
