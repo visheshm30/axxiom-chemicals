@@ -437,7 +437,7 @@ function closeInquiryModal() {
     modal.classList.remove('flex');
 }
 
-const INQUIRY_RECIPIENT_EMAIL = 'sales@axxiomchemicals.com';
+const INQUIRY_RECIPIENT_EMAIL = '8fc2f8f6e482f1efa793ffb50fc66bbb';
 
 async function handleFormSubmit(event, source) {
     event.preventDefault();
